@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://bvaes8o4eqbgw"]
+
+[ext_resource type="Script" uid="uid://q5h6m06wng2c" path="res://Scripts/tool/shader_grabber.gd" id="1_3kge7"]
+[ext_resource type="Script" uid="uid://cby8x8qshfbik" path="res://Scripts/tool/load_shaders.gd" id="1_obbnm"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_obbnm"]
+size = Vector2(0.5, 0.5)
+
+[node name="LoadShaders" type="Node3D" unique_id=343473034]
+script = ExtResource("1_obbnm")
+shaderList = Array[ShaderMaterial]([null])
+
+[node name="MeshInstances" type="Node3D" parent="." unique_id=997072824]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstances" unique_id=1654320096]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.5, 0)
+mesh = SubResource("QuadMesh_obbnm")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="MeshInstances" unique_id=1169706527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("QuadMesh_obbnm")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="MeshInstances" unique_id=438626179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.5, 0)
+mesh = SubResource("QuadMesh_obbnm")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="MeshInstances" unique_id=901331179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+mesh = SubResource("QuadMesh_obbnm")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="MeshInstances" unique_id=1963876401]
+mesh = SubResource("QuadMesh_obbnm")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="MeshInstances" unique_id=1593824812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
+mesh = SubResource("QuadMesh_obbnm")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="MeshInstances" unique_id=462832137]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, -0.5, 0)
+mesh = SubResource("QuadMesh_obbnm")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="MeshInstances" unique_id=1221644238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("QuadMesh_obbnm")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="MeshInstances" unique_id=2094952998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.5, 0)
+mesh = SubResource("QuadMesh_obbnm")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=489519512]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.9802321)
+
+[node name="Node" type="Node" parent="." unique_id=1142460268]
+script = ExtResource("1_3kge7")
