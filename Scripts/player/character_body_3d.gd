@@ -26,6 +26,9 @@ var double_jumpy = false
 
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	
+	GlobalVariables.init_dialogue.connect(freeze)
+	GlobalVariables.end_dialogue.connect(unfreeze)
 
 # Handle Inputs
 func _input(event):
@@ -91,6 +94,7 @@ func _process(_delta: float) -> void:
 		prompts.hide()
 		interactive_element_selected = null
 
+func unfreeze(): freeze(false)
 func freeze(freeze : bool):
 	StopMoving = freeze
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE if freeze else Input.MOUSE_MODE_CAPTURED)

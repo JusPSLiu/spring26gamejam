@@ -32,3 +32,6 @@ func get_dialogue():
 	
 	# return the dialogue
 	return returnval
+
+func play_anim():
+	print_debug("[PLAYING ANIM]")

@@ -2,13 +2,41 @@
 
 [ext_resource type="Script" uid="uid://q5h6m06wng2c" path="res://Scripts/tool/shader_grabber.gd" id="1_3kge7"]
 [ext_resource type="Script" uid="uid://cby8x8qshfbik" path="res://Scripts/tool/load_shaders.gd" id="1_obbnm"]
+[ext_resource type="Material" uid="uid://dw16s87xc0q7t" path="res://Art/Models/materials/grass.tres" id="2_a5lif"]
+[ext_resource type="Material" uid="uid://bxs7irbtm37d4" path="res://Art/Models/materials/blank.tres" id="2_vs6dh"]
+[ext_resource type="Material" uid="uid://cka6cf4h44ty5" path="res://Art/Models/materials/blank_2.tres" id="3_qp0j0"]
+[ext_resource type="Material" uid="uid://2kwcecq42v78" path="res://Art/Models/materials/blank_3.tres" id="4_be47u"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_obbnm"]
 size = Vector2(0.5, 0.5)
 
+[sub_resource type="Gradient" id="Gradient_vs6dh"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_qp0j0"]
+gradient = SubResource("Gradient_vs6dh")
+width = 200
+
+[sub_resource type="Gradient" id="Gradient_be47u"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_fllxq"]
+gradient = SubResource("Gradient_be47u")
+width = 1
+
+[sub_resource type="Gradient" id="Gradient_b57kj"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 1, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_j7qaj"]
+gradient = SubResource("Gradient_b57kj")
+width = 200
+
 [node name="LoadShaders" type="Node3D" unique_id=343473034]
 script = ExtResource("1_obbnm")
-shaderList = Array[ShaderMaterial]([null])
+shaderList = Array[Material]([ExtResource("2_vs6dh"), ExtResource("3_qp0j0"), ExtResource("4_be47u"), ExtResource("2_a5lif")])
 
 [node name="MeshInstances" type="Node3D" parent="." unique_id=997072824]
 
@@ -52,3 +80,44 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.9802321)
 
 [node name="Node" type="Node" parent="." unique_id=1142460268]
 script = ExtResource("1_3kge7")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1404824831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.35624588)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=483807992]
+
+[node name="LoadingRegion" type="Control" parent="CanvasLayer" unique_id=680290423]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/LoadingRegion" unique_id=1634437607]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.4745098)
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="CanvasLayer/LoadingRegion" unique_id=1056622343]
+layout_mode = 0
+offset_left = 458.0
+offset_top = 267.0
+offset_right = 658.0
+offset_bottom = 307.0
+value = 100.0
+texture_under = SubResource("GradientTexture1D_qp0j0")
+texture_over = SubResource("GradientTexture1D_fllxq")
+texture_progress = SubResource("GradientTexture1D_j7qaj")
+
+[node name="Label" type="Label" parent="CanvasLayer/LoadingRegion" unique_id=176033470]
+layout_mode = 0
+offset_left = 477.0
+offset_top = 220.0
+offset_right = 643.0
+offset_bottom = 243.0
+text = "COMPILING SHADERS"

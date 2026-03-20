@@ -1,8 +1,5 @@
 extends ColorRect
 
-@export var root : Node
-@export var player : Node3D
-
 @onready var text : RichTextLabel = $Text
 @onready var npc_name : Label = $Name
 @onready var triangle : TextureRect = $Triangle
@@ -15,17 +12,18 @@ var currDialogueLength : int = 0
 var visibleCharFloat : float = 0.0
 
 var capmode : bool = false
+var speaker_npc
 
 func _ready() -> void:
 	visible = false
+	GlobalVariables.init_dialogue.connect(start_dialogue)
 
 func start_dialogue(npc):
 	var dialogueList = npc.get_dialogue()
+	speaker_npc = npc
 	# failsafe just in case
 	if (visible):
 		return
-	# tell the player to stop moving
-	player.freeze(true)
 	visible = true
 	
 	# reset mode
@@ -43,7 +41,7 @@ func start_dialogue(npc):
 
 func end_dialogue():
 	visible = false
-	player.freeze(false)
+	GlobalVariables.end_dialogue.emit()
 	currList = []
 
 func next_dialogue():
@@ -73,6 +71,7 @@ func next_dialogue():
 		
 		if (capmode):
 			text.text = currList[currIndex].to_upper()
+		speaker_npc.play_anim()
 
 func _process(delta: float) -> void:
 	if (visible):

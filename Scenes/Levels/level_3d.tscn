@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://cyncv16g58sew"]
 
-[ext_resource type="Shader" uid="uid://db4wfleksuqbn" path="res://Scripts/shaders/layered_scrolling.gdshader" id="1_1jmas"]
 [ext_resource type="Script" uid="uid://nv2oty0wji17" path="res://Scripts/player/character_body_3d.gd" id="1_8v0jy"]
 [ext_resource type="Script" uid="uid://cfnxorq31tc57" path="res://Scripts/PauseMenu.gd" id="2_hmlci"]
 [ext_resource type="AudioStream" uid="uid://djgwmulqbi6kh" path="res://Sounds/player/jump.wav" id="2_owbax"]
@@ -16,10 +15,10 @@
 [ext_resource type="Texture2D" uid="uid://bjwqdw4oscb4g" path="res://Art/UI/Pause/main/exitSelected.png" id="9_7btrr"]
 [ext_resource type="Texture2D" uid="uid://bok8lkcpc4r30" path="res://Art/UI/Pause/main/resumeSelected.png" id="9_j0866"]
 [ext_resource type="Texture2D" uid="uid://bouqbi02sddbi" path="res://Art/Sprites/collectibles/gem.png" id="9_lqf36"]
-[ext_resource type="Shader" uid="uid://8ctscwr4hx5e" path="res://Scripts/shaders/transperifyUI.gdshader" id="10_6g74i"]
 [ext_resource type="PackedScene" uid="uid://dsydmqi4so3oo" path="res://Scenes/Screens/settings_menu.tscn" id="12_7btrr"]
 [ext_resource type="Script" uid="uid://ctn75mxl2pfnp" path="res://Scripts/UI/rescaling_subviewport.gd" id="12_cwqbc"]
 [ext_resource type="AudioStream" uid="uid://dwo6p8usgr6ct" path="res://Sounds/Music/earlylevel.ogg" id="15_djbm0"]
+[ext_resource type="Material" uid="uid://dw16s87xc0q7t" path="res://Art/Models/materials/grass.tres" id="17_fwxpc"]
 
 [sub_resource type="Gradient" id="Gradient_46s56"]
 offsets = PackedFloat32Array(0, 0.234234, 0.432432, 1)
@@ -29,35 +28,9 @@ colors = PackedColorArray(0, 0, 0, 0.580392, 1, 1, 1, 1, 0, 0, 0, 0.580392, 0, 0
 gradient = SubResource("Gradient_46s56")
 width = 16
 
-[sub_resource type="Gradient" id="Gradient_1jmas"]
-offsets = PackedFloat32Array(0, 0.39196, 1)
-colors = PackedColorArray(0, 0, 0, 1, 0.592965, 0.592965, 0.592965, 1, 1, 1, 1, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_fls4x"]
-noise_type = 2
-fractal_octaves = 1
-cellular_jitter = 0.0
-cellular_return_type = 0
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_hmlci"]
-generate_mipmaps = false
-noise = SubResource("FastNoiseLite_fls4x")
-color_ramp = SubResource("Gradient_1jmas")
-seamless_blend_skirt = 0.0
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fls4x"]
-shader = ExtResource("1_1jmas")
-shader_parameter/texture = SubResource("NoiseTexture2D_hmlci")
-shader_parameter/num_directions = 5
-shader_parameter/directions = PackedVector3Array(-0.01, -0.04, 1, 0.02, -0.05, 3, -0.001, -0.01, 1.1, 0.006, -0.02, 1.2, -0.02, -0.04, 2.4)
-shader_parameter/transparency = Vector4(1, 1, 1, 0.5)
-shader_parameter/lightAsTransparency = true
-shader_parameter/skewAmt = 0.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6g74i"]
-shader = ExtResource("10_6g74i")
-shader_parameter/howTransparent = 0.5
-shader_parameter/threshold = 0.2
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_qqrk2"]
 sky_top_color = Color(0.937512, 0.176287, 3.85046e-07, 1)
@@ -98,22 +71,6 @@ albedo_color = Color(0.60093, 0, 0.12487, 1)
 roughness = 0.04
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_txat0"]
-
-[sub_resource type="Gradient" id="Gradient_t7kjs"]
-offsets = PackedFloat32Array(0, 0.0837989, 0.357542, 1)
-colors = PackedColorArray(0, 0, 0, 1, 0.319832, 0.449825, 1.05888e-06, 1, 0.199102, 0.514209, 0.101676, 1, 0.0823529, 0.576471, 0.2, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_7d27r"]
-seed = 35
-frequency = 1.0
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lvvh8"]
-noise = SubResource("FastNoiseLite_7d27r")
-color_ramp = SubResource("Gradient_t7kjs")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aq8hl"]
-albedo_color = Color(1.49205e-06, 0.516031, 0.15776, 1)
-albedo_texture = SubResource("NoiseTexture2D_lvvh8")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_o0psa"]
 
@@ -210,7 +167,7 @@ theme_override_constants/outline_size = 30
 theme_override_font_sizes/font_size = 81
 text = "[E]"
 
-[node name="Dialogue" type="ColorRect" parent="MenuOverlay" unique_id=184077960 node_paths=PackedStringArray("root", "player")]
+[node name="Dialogue" type="ColorRect" parent="MenuOverlay" unique_id=184077960]
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
@@ -220,8 +177,6 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.580392)
 script = ExtResource("5_aoqe4")
-root = NodePath("../..")
-player = NodePath("../../player")
 
 [node name="Name" type="Label" parent="MenuOverlay/Dialogue" unique_id=2044580129]
 layout_mode = 0
@@ -264,7 +219,7 @@ offset_right = 1269.0
 offset_bottom = 126.0
 texture = ExtResource("9_lqf36")
 
-[node name="PauseMenu" type="Control" parent="MenuOverlay" unique_id=1958121861 node_paths=PackedStringArray("Fader", "mainPauseMenu", "settingsMenu", "settingsDisplay")]
+[node name="PauseMenu" type="Control" parent="MenuOverlay" unique_id=1958121861 node_paths=PackedStringArray("mainPauseMenu", "settingsMenu", "settingsDisplay")]
 process_mode = 3
 visible = false
 texture_filter = 1
@@ -276,7 +231,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_hmlci")
-Fader = NodePath("")
 mainPauseMenu = NodePath("MainPauseMenu")
 settingsMenu = NodePath("SettingsMenu/SettingsSubviewport/SettingsMenu")
 settingsDisplay = NodePath("SettingsMenu")
@@ -442,7 +396,7 @@ surface_material_override/0 = SubResource("StandardMaterial3D_cw2gn")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=426881288]
 transform = Transform3D(71.265, 0, 0, 0, 71.265, 0, 0, 0, 71.265, 0, -0.257568, 0)
 mesh = SubResource("PlaneMesh_txat0")
-surface_material_override/0 = SubResource("StandardMaterial3D_aq8hl")
+surface_material_override/0 = ExtResource("17_fwxpc")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=1708288440]
 collision_layer = 17
